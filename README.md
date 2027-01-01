@@ -26,3 +26,22 @@ Deploy the wisecow application as a k8s app
 1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
 2. Github repo with corresponding github action.
 3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+## Project Screenshots
+
+### AWS Infrastructure
+![EC2 Instances](screenshots/01-ec2-instances.png)
+
+### Security Group
+![Security Group](screenshots/02-security-group.png)
+
+### GitHub Actions CI/CD
+![GitHub Actions](screenshots/04-github-actions.png)
+
+### Docker Hub
+![Docker Hub](screenshots/05-dockerhub.png)
+
+### Kubernetes Cluster
+![Kubernetes](screenshots/07-kubernetes-cluster.png)
+
+### Application HTTPS
+![Wisecow HTTPS](screenshots/08-https-application.png)
