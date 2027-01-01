@@ -1,14 +1,17 @@
 
-name: Wisecow Docker CI
+name: Wisecow CI-CD Pipeline
 
 on:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  build-and-deploy:
+    runs-on: self-hosted
 
     steps:
       - name: Checkout source
@@ -20,9 +23,28 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and Push Image
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: guruselvandocker/wisecow:latest
+          tags: |
+            guruselvandocker/wisecow:latest
+            guruselvandocker/wisecow:${{ github.sha }}
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/wisecow \
+            wisecow=guruselvandocker/wisecow:${GITHUB_SHA}
+
+          kubectl rollout status deployment/wisecow \
+            --timeout=180s
+
+      - name: Verify Deployment
+        run: |
+          kubectl get pods
+          kubectl get deployment wisecow
+
